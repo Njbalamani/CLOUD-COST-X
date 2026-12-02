@@ -1,0 +1,46 @@
+# Local, Docker-free profile.
+# Uses an embedded H2 database (PostgreSQL compatibility mode) so the backend can
+# run on a workstation without Postgres/Redis/Kafka containers.
+spring:
+  datasource:
+    url: jdbc:h2:file:./.local/cloudcostx;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;AUTO_SERVER=TRUE
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  flyway:
+    enabled: false
+  kafka:
+    listener:
+      auto-startup: false
+    admin:
+      auto-create: false
+    producer:
+      properties:
+        max.block.ms: 1000
+        request.timeout.ms: 1000
+        delivery.timeout.ms: 1000
+  data:
+    redis:
+      timeout: 200ms
+
+# Redis and Kafka are optional for the Docker-free profile; disable their health
+# indicators so actuator reports UP without those containers running.
+management:
+  health:
+    redis:
+      enabled: false
+    kafka:
+      enabled: false
+
+app:
+  demo-data: true
+  seed-providers: true
+  cors-origins: http://localhost:3000,http://localhost:5173

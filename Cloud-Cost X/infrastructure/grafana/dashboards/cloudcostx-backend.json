@@ -1,0 +1,41 @@
+{
+  "annotations": {"list": []},
+  "editable": false,
+  "panels": [
+    {
+      "type": "timeseries",
+      "title": "JVM Heap Used",
+      "gridPos": {"h": 8, "w": 12, "x": 0, "y": 0},
+      "targets": [{"expr": "jvm_memory_used_bytes{area=\"heap\"}", "legendFormat": "{{id}}", "refId": "A"}],
+      "datasource": {"type": "prometheus", "uid": "PBFA97CFB590B2093"}
+    },
+    {
+      "type": "timeseries",
+      "title": "HTTP Request Rate",
+      "gridPos": {"h": 8, "w": 12, "x": 12, "y": 0},
+      "targets": [{"expr": "sum(rate(http_server_requests_seconds_count[5m])) by (uri,method,status)", "legendFormat": "{{method}} {{uri}} {{status}}", "refId": "A"}],
+      "datasource": {"type": "prometheus", "uid": "PBFA97CFB590B2093"}
+    },
+    {
+      "type": "timeseries",
+      "title": "Process CPU Usage",
+      "gridPos": {"h": 8, "w": 12, "x": 0, "y": 8},
+      "targets": [{"expr": "process_cpu_usage", "legendFormat": "cpu", "refId": "A"}],
+      "datasource": {"type": "prometheus", "uid": "PBFA97CFB590B2093"}
+    },
+    {
+      "type": "timeseries",
+      "title": "JVM Threads Live",
+      "gridPos": {"h": 8, "w": 12, "x": 12, "y": 8},
+      "targets": [{"expr": "jvm_threads_live_threads", "legendFormat": "live", "refId": "A"}],
+      "datasource": {"type": "prometheus", "uid": "PBFA97CFB590B2093"}
+    }
+  ],
+  "schemaVersion": 39,
+  "tags": ["cloudcostx", "jvm", "http"],
+  "templating": {"list": []},
+  "time": {"from": "now-1h", "to": "now"},
+  "title": "CloudCostX Backend JVM/HTTP",
+  "uid": "cloudcostx-backend",
+  "version": 1
+}

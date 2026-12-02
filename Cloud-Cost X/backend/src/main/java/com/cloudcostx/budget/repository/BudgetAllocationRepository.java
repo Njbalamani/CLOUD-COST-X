@@ -1,0 +1,10 @@
+package com.cloudcostx.budget.repository;
+
+import com.cloudcostx.budget.domain.BudgetAllocation;
+import org.springframework.data.jpa.repository.JpaRepository;
+import java.util.List;
+import java.util.UUID;
+
+public interface BudgetAllocationRepository extends JpaRepository<BudgetAllocation, UUID> {
+    List<BudgetAllocation> findByBudgetId(UUID budgetId);
+}

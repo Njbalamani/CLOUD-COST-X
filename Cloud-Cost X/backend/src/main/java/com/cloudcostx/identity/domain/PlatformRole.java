@@ -1,0 +1,6 @@
+package com.cloudcostx.identity.domain;
+
+public enum PlatformRole {
+    SUPER_ADMIN, ORG_ADMIN, FINOPS_MANAGER, CLOUD_ARCHITECT, FINANCE_ANALYST,
+    DEVOPS_ENGINEER, DEPARTMENT_MANAGER, AUDITOR, VIEWER
+}
